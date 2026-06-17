@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:modelos="clr-namespace:AvisosMAUI.Models"
+             x:Class="AvisosMAUI.Views.AlumnoInicioView"
+             x:Name="paginaRaiz"
+             Title="Avisos Escolares"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource ColorFondo}">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <VerticalStackLayout Grid.Row="0" BackgroundColor="{StaticResource Primary}" Padding="20,40,20,20" Spacing="4">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                    <Label Text="{Binding NombreAlumno, StringFormat='Hola, {0}'}" Style="{StaticResource EncabezadoLabel}" />
+                    <Label Text="{Binding NombreGrupo, StringFormat='Grupo: {0}'}" Style="{StaticResource SubEncabezadoLabel}" />
+                    <Label Text="{Binding NombreEscuela}" Style="{StaticResource SubEncabezadoLabel}" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1"
+                        Text="Salir"
+                        Style="{StaticResource BotonPeligro}"
+                        WidthRequest="80"
+                        VerticalOptions="Center"
+                        Command="{Binding CerrarSesionCommand}" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="10" Padding="16,14,16,8">
+            <Button Grid.Column="0"
+                    Text="Avisos Generales"
+                    Command="{Binding MostrarGeneralesCommand}"
+                    BackgroundColor="{Binding MostrarGenerales, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#1E3A5F|#FFFFFF'}"
+                    TextColor="{Binding MostrarGenerales, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#FFFFFF|#1F2937'}" />
+
+            <Grid Grid.Column="1">
+                <Button Text="Avisos Personales"
+                        Command="{Binding MostrarPersonalesCommand}"
+                        BackgroundColor="{Binding MostrarPersonales, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#1E3A5F|#FFFFFF'}"
+                        TextColor="{Binding MostrarPersonales, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#FFFFFF|#1F2937'}" />
+
+                <Border IsVisible="{Binding HayAvisosNoLeidos}"
+                        BackgroundColor="{StaticResource ColorPeligro}"
+                        WidthRequest="24"
+                        HeightRequest="24"
+                        StrokeThickness="0"
+                        HorizontalOptions="End"
+                        VerticalOptions="Start"
+                        Margin="0,-8,-8,0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Label Text="{Binding AvisosNoLeidos}"
+                           TextColor="{StaticResource White}"
+                           FontSize="12"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+            </Grid>
+        </Grid>
+
+        <RefreshView Grid.Row="2" Command="{Binding CargarCommand}" IsRefreshing="{Binding IsBusy}">
+            <Grid>
+
+                <CollectionView ItemsSource="{Binding AvisosGenerales}"
+                                IsVisible="{Binding MostrarGenerales}"
+                                Margin="16,4,16,16">
+                    <CollectionView.EmptyView>
+                        <Label Text="No hay avisos generales por el momento"
+                               Style="{StaticResource DetalleLabel}"
+                               HorizontalOptions="Center"
+                               Margin="0,40,0,0" />
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="modelos:AvisoGeneral">
+                            <Border Style="{StaticResource TarjetaBorde}" Margin="0,0,0,12">
+                                <VerticalStackLayout Spacing="6">
+                                    <Label Text="{Binding Titulo}" Style="{StaticResource TituloLabel}" />
+                                    <Label Text="{Binding Contenido}" Style="{StaticResource ContenidoLabel}" />
+                                    <Label Text="{Binding FechaPublicacion, StringFormat='Publicado: {0:dd/MM/yyyy}'}" Style="{StaticResource DetalleLabel}" />
+                                    <Label Text="{Binding FechaCaducidad, StringFormat='Vigente hasta: {0:dd/MM/yyyy}'}" Style="{StaticResource DetalleLabel}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <CollectionView ItemsSource="{Binding AvisosPersonales}"
+                                IsVisible="{Binding MostrarPersonales}"
+                                Margin="16,4,16,16">
+                    <CollectionView.EmptyView>
+                        <Label Text="No tienes avisos personales"
+                               Style="{StaticResource DetalleLabel}"
+                               HorizontalOptions="Center"
+                               Margin="0,40,0,0" />
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="modelos:AvisoPersonal">
+                            <Border Style="{StaticResource TarjetaBorde}" Margin="0,0,0,12">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={x:Reference paginaRaiz}, Path=BindingContext.AbrirAvisoCommand}"
+                                                           CommandParameter="{Binding .}" />
+                                </Border.GestureRecognizers>
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                    <BoxView Grid.Column="0"
+                                             WidthRequest="12"
+                                             HeightRequest="12"
+                                             CornerRadius="6"
+                                             VerticalOptions="Start"
+                                             Margin="0,4,0,0"
+                                             Color="{Binding FechaLectura, Converter={StaticResource LeidoColorConverter}}" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                        <Label Text="{Binding Titulo}" Style="{StaticResource TituloLabel}" />
+                                        <Label Text="{Binding Contenido}" Style="{StaticResource ContenidoLabel}" />
+                                        <Label Text="{Binding NombreMaestro, StringFormat='De: {0}'}" Style="{StaticResource DetalleLabel}" />
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Grid.Column="0" Text="{Binding FechaEnvio, StringFormat='Enviado: {0:dd/MM/yyyy HH:mm}'}" Style="{StaticResource DetalleLabel}" />
+                                            <Label Grid.Column="1" Text="{Binding FechaLectura, Converter={StaticResource LeidoTextoConverter}}" Style="{StaticResource DetalleLabel}" FontAttributes="Bold" />
+                                        </Grid>
+                                        <Label Text="{Binding FechaCaducidad, StringFormat='Vigente hasta: {0:dd/MM/yyyy}'}" Style="{StaticResource DetalleLabel}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </Grid>
+        </RefreshView>
+
+    </Grid>
+</ContentPage>

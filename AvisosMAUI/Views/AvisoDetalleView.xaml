@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AvisosMAUI.Views.AvisoDetalleView"
+             Title="Detalle del Aviso"
+             BackgroundColor="{StaticResource ColorFondo}">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="14">
+
+            <Border Style="{StaticResource TarjetaBorde}">
+                <VerticalStackLayout Spacing="12">
+
+                    <Grid ColumnDefinitions="*,Auto">
+                        <Label Grid.Column="0"
+                               Text="{Binding Titulo}"
+                               FontSize="20"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource ColorTextoPrimario}" />
+
+                        <Border Grid.Column="1"
+                                BackgroundColor="{Binding FechaLectura, Converter={StaticResource LeidoColorConverter}}"
+                                StrokeThickness="0"
+                                Padding="10,4"
+                                VerticalOptions="Center">
+                            <Border.StrokeShape>
+                                <RoundRectangle CornerRadius="8" />
+                            </Border.StrokeShape>
+                            <Label Text="{Binding FechaLectura, Converter={StaticResource LeidoTextoConverter}}"
+                                   TextColor="{StaticResource White}"
+                                   FontSize="12"
+                                   FontAttributes="Bold" />
+                        </Border>
+                    </Grid>
+
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource Gray100}" />
+
+                    <Label Text="{Binding NombreMaestro, StringFormat='Enviado por: {0}'}" Style="{StaticResource DetalleLabel}" />
+                    <Label Text="{Binding FechaEnvio, StringFormat='Fecha de envío: {0:dd/MM/yyyy HH:mm}'}" Style="{StaticResource DetalleLabel}" />
+
+                    <BoxView HeightRequest="1" BackgroundColor="{StaticResource Gray100}" />
+
+                    <Label Text="{Binding Contenido}" Style="{StaticResource ContenidoLabel}" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Regresar" Style="{StaticResource BotonContorno}" Command="{Binding RegresarCommand}" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

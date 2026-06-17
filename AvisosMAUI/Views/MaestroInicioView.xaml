@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:modelos="clr-namespace:AvisosMAUI.Models"
+             x:Class="AvisosMAUI.Views.MaestroInicioView"
+             x:Name="paginaRaiz"
+             Title="Mi Grupo"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource ColorFondo}">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <VerticalStackLayout Grid.Row="0" BackgroundColor="{StaticResource Primary}" Padding="20,40,20,20" Spacing="4">
+            <Grid ColumnDefinitions="*,Auto">
+                <VerticalStackLayout Grid.Column="0" Spacing="2">
+                    <Label Text="{Binding NombreMaestro, StringFormat='Hola, {0}'}" Style="{StaticResource EncabezadoLabel}" />
+                    <Label Text="{Binding NombreGrupo, StringFormat='Grupo: {0}'}" Style="{StaticResource SubEncabezadoLabel}" />
+                    <Label Text="{Binding NombreEscuela}" Style="{StaticResource SubEncabezadoLabel}" />
+                </VerticalStackLayout>
+                <Button Grid.Column="1"
+                        Text="Salir"
+                        Style="{StaticResource BotonPeligro}"
+                        WidthRequest="80"
+                        VerticalOptions="Center"
+                        Command="{Binding CerrarSesionCommand}" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <Border Grid.Row="1"
+                Style="{StaticResource TarjetaBorde}"
+                Margin="16,12,16,0">
+            <VerticalStackLayout Spacing="10">
+                <Label Text="Publicar aviso general" Style="{StaticResource TituloLabel}" />
+                <Entry Placeholder="Título"
+                       Text="{Binding TituloAviso}"
+                       MaxLength="100"
+                       IsEnabled="{Binding IsNotBusy}" />
+                <Editor Placeholder="Contenido"
+                        Text="{Binding ContenidoAviso}"
+                        MaxLength="1000"
+                        AutoSize="TextChanges"
+                        HeightRequest="90"
+                        IsEnabled="{Binding IsNotBusy}" />
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                    <Label Grid.Column="0"
+                           Text="Caduca:"
+                           Style="{StaticResource DetalleLabel}"
+                           VerticalOptions="Center" />
+                    <DatePicker Grid.Column="1"
+                                Date="{Binding FechaCaducidadAviso}"
+                                MinimumDate="{Binding FechaMinimaAviso}"
+                                IsEnabled="{Binding IsNotBusy}" />
+                </Grid>
+                <Button Text="Publicar aviso"
+                        Command="{Binding PublicarAvisoCommand}"
+                        IsEnabled="{Binding IsNotBusy}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <SearchBar Grid.Row="2"
+                   Placeholder="Buscar alumno por nombre"
+                   Text="{Binding TextoBusqueda}"
+                   Margin="16,12,16,0" />
+
+        <RefreshView Grid.Row="3" Command="{Binding CargarCommand}" IsRefreshing="{Binding IsBusy}">
+            <CollectionView ItemsSource="{Binding Alumnos}" Margin="16,8,16,16">
+                <CollectionView.EmptyView>
+                    <Label Text="No se encontraron alumnos"
+                           Style="{StaticResource DetalleLabel}"
+                           HorizontalOptions="Center"
+                           Margin="0,40,0,0" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="modelos:AlumnoGrupo">
+                        <Border Style="{StaticResource TarjetaBorde}" Margin="0,0,0,12">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Source={x:Reference paginaRaiz}, Path=BindingContext.AbrirAlumnoCommand}"
+                                                       CommandParameter="{Binding .}" />
+                            </Border.GestureRecognizers>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                    <Label Text="{Binding Nombre}" Style="{StaticResource TituloLabel}" />
+                                    <Label Text="{Binding Clave, StringFormat='Clave: {0}'}" Style="{StaticResource DetalleLabel}" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1"
+                                       Text="&gt;"
+                                       FontSize="20"
+                                       TextColor="{StaticResource ColorAcento}"
+                                       VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+    </Grid>
+</ContentPage>

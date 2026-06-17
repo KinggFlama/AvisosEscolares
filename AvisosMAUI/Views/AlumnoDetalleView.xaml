@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:modelos="clr-namespace:AvisosMAUI.Models"
+             x:Class="AvisosMAUI.Views.AlumnoDetalleView"
+             Title="Información del Alumno"
+             BackgroundColor="{StaticResource ColorFondo}">
+
+    <Grid Padding="16">
+        <ScrollView>
+            <VerticalStackLayout Spacing="12">
+
+                <Border Style="{StaticResource TarjetaBorde}">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="{Binding NombreAlumno}" Style="{StaticResource TituloLabel}" FontSize="20" />
+                        <Label Text="{Binding ClaveAlumno, StringFormat='Clave: {0}'}" Style="{StaticResource DetalleLabel}" />
+                        <Label Text="{Binding NombreGrupo, StringFormat='Grupo: {0}'}" Style="{StaticResource DetalleLabel}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource TarjetaBorde}">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="Publicar aviso personal" Style="{StaticResource TituloLabel}" />
+                        <Entry Placeholder="Título"
+                               Text="{Binding TituloAviso}"
+                               MaxLength="100"
+                               IsEnabled="{Binding IsNotBusy}" />
+                        <Editor Placeholder="Contenido"
+                                Text="{Binding ContenidoAviso}"
+                                MaxLength="1000"
+                                AutoSize="TextChanges"
+                                HeightRequest="90"
+                                IsEnabled="{Binding IsNotBusy}" />
+                        <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                            <Label Grid.Column="0"
+                                   Text="Vence:"
+                                   Style="{StaticResource DetalleLabel}"
+                                   VerticalOptions="Center" />
+                            <DatePicker Grid.Column="1"
+                                        Date="{Binding FechaCaducidadAviso}"
+                                        MinimumDate="{Binding FechaMinimaAviso}"
+                                        IsEnabled="{Binding IsNotBusy}" />
+                        </Grid>
+                        <Button Text="Publicar aviso"
+                                Command="{Binding PublicarAvisoCommand}"
+                                IsEnabled="{Binding IsNotBusy}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Label Text="Avisos enviados a este alumno"
+                       Style="{StaticResource EtiquetaCampo}"
+                       Margin="4,4,0,0" />
+
+                <CollectionView ItemsSource="{Binding AvisosPersonales}">
+                    <CollectionView.EmptyView>
+                        <Label Text="No se han enviado avisos a este alumno"
+                               Style="{StaticResource DetalleLabel}"
+                               HorizontalOptions="Center"
+                               Margin="0,40,0,0" />
+                    </CollectionView.EmptyView>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="modelos:AvisoPersonal">
+                            <Border Style="{StaticResource TarjetaBorde}" Margin="0,0,0,12">
+                                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="10">
+                                    <BoxView Grid.Column="0"
+                                             WidthRequest="12"
+                                             HeightRequest="12"
+                                             CornerRadius="6"
+                                             VerticalOptions="Start"
+                                             Margin="0,4,0,0"
+                                             Color="{Binding FechaLectura, Converter={StaticResource LeidoColorConverter}}" />
+                                    <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                        <Label Text="{Binding Titulo}" Style="{StaticResource TituloLabel}" />
+                                        <Label Text="{Binding Contenido}" Style="{StaticResource ContenidoLabel}" />
+                                        <Grid ColumnDefinitions="*,Auto">
+                                            <Label Grid.Column="0" Text="{Binding FechaEnvio, StringFormat='Enviado: {0:dd/MM/yyyy HH:mm}'}" Style="{StaticResource DetalleLabel}" />
+                                            <Label Grid.Column="1" Text="{Binding FechaLectura, Converter={StaticResource LeidoTextoConverter}}" Style="{StaticResource DetalleLabel}" FontAttributes="Bold" />
+                                        </Grid>
+                                        <Label Text="{Binding FechaCaducidad, StringFormat='Vigente hasta: {0:dd/MM/yyyy}'}" Style="{StaticResource DetalleLabel}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="{StaticResource Primary}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+    </Grid>
+</ContentPage>

@@ -1,0 +1,126 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:AvisosMAUI"
+             xmlns:converters="clr-namespace:AvisosMAUI.Converters"
+             x:Class="AvisosMAUI.App">
+    <Application.Resources>
+        <ResourceDictionary>
+
+            <converters:NullToBoolConverter x:Key="NullToBoolConverter" />
+            <converters:LeidoColorConverter x:Key="LeidoColorConverter" />
+            <converters:LeidoTextoConverter x:Key="LeidoTextoConverter" />
+            <converters:BoolToColorConverter x:Key="BoolToColorConverter" />
+
+            <Style x:Key="EncabezadoLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+                <Setter Property="FontSize" Value="22" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style x:Key="SubEncabezadoLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="Opacity" Value="0.85" />
+            </Style>
+
+            <Style x:Key="TituloLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource ColorTextoPrimario}" />
+                <Setter Property="FontSize" Value="16" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style x:Key="ContenidoLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource ColorTextoPrimario}" />
+                <Setter Property="FontSize" Value="14" />
+            </Style>
+
+            <Style x:Key="DetalleLabel" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource ColorTextoSecundario}" />
+                <Setter Property="FontSize" Value="12" />
+            </Style>
+
+            <Style x:Key="EtiquetaCampo" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource ColorTextoPrimario}" />
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="HeightRequest" Value="48" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="FontFamily" Value="OpenSansSemibold" />
+            </Style>
+
+            <Style x:Key="BotonAcento" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorAcento}" />
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="HeightRequest" Value="48" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style x:Key="BotonPeligro" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorPeligro}" />
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="HeightRequest" Value="44" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style x:Key="BotonContorno" TargetType="Button">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="TextColor" Value="{StaticResource Primary}" />
+                <Setter Property="BorderColor" Value="{StaticResource Primary}" />
+                <Setter Property="BorderWidth" Value="1" />
+                <Setter Property="CornerRadius" Value="10" />
+                <Setter Property="HeightRequest" Value="44" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+
+            <Style TargetType="Entry">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorSuperficie}" />
+                <Setter Property="TextColor" Value="{StaticResource ColorTextoPrimario}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource ColorTextoSecundario}" />
+            </Style>
+
+            <Style TargetType="Editor">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorSuperficie}" />
+                <Setter Property="TextColor" Value="{StaticResource ColorTextoPrimario}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource ColorTextoSecundario}" />
+            </Style>
+
+            <Style TargetType="Picker">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorSuperficie}" />
+                <Setter Property="TextColor" Value="{StaticResource ColorTextoPrimario}" />
+            </Style>
+
+            <Style TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource ColorTextoPrimario}" />
+            </Style>
+
+            <Style TargetType="SearchBar">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorSuperficie}" />
+                <Setter Property="TextColor" Value="{StaticResource ColorTextoPrimario}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource ColorTextoSecundario}" />
+            </Style>
+
+            <Style x:Key="TarjetaBorde" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource ColorSuperficie}" />
+                <Setter Property="Stroke" Value="{StaticResource Gray100}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 12" />
+                <Setter Property="Padding" Value="14" />
+            </Style>
+
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+
+    </Application.Resources>
+</Application>

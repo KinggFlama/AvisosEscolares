@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AvisosMAUI.Views.SplashView"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource Primary}">
+
+    <Grid>
+        <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="24">
+            <Border BackgroundColor="{StaticResource White}"
+                    WidthRequest="90"
+                    HeightRequest="90"
+                    StrokeThickness="0"
+                    HorizontalOptions="Center">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+                <Image Source="notificaciones.png"
+                       WidthRequest="40"
+                       HeightRequest="40"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center" />
+           
+            </Border>
+
+            <Label Text="Avisos Escolares"
+                   Style="{StaticResource EncabezadoLabel}"
+                   FontSize="28"
+                   HorizontalOptions="Center" />
+
+            <Label Text="Comunicacion entre alumnos y maestros"
+                   Style="{StaticResource SubEncabezadoLabel}"
+                   HorizontalOptions="Center" />
+
+            <ActivityIndicator IsRunning="True" Color="{StaticResource White}" Margin="0,20,0,0" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

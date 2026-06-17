@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="AvisosMAUI.Views.LoginView"
+             Title="Iniciar Sesión"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="{StaticResource ColorFondo}">
+
+    <Grid>
+        <ScrollView>
+            <VerticalStackLayout Padding="24" Spacing="0" VerticalOptions="Center">
+
+                <Border BackgroundColor="{StaticResource White}"
+                        WidthRequest="80"
+                        HeightRequest="80"
+                        StrokeThickness="0"
+                        HorizontalOptions="Center"
+                        Margin="0,0,0,12">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="18" />
+                    </Border.StrokeShape>
+                    <Image Source="notif.png"
+                           WidthRequest="40"
+                           HeightRequest="40"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                
+                </Border>
+
+                <Label Text="Avisos Escolares"
+                       FontSize="26"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource ColorTextoPrimario}"
+                       HorizontalOptions="Center" />
+
+                <Label Text="Inicia sesión para continuar"
+                       FontSize="14"
+                       TextColor="{StaticResource ColorTextoSecundario}"
+                       HorizontalOptions="Center"
+                       Margin="0,0,0,28" />
+
+                <Border Style="{StaticResource TarjetaBorde}">
+                    <VerticalStackLayout Spacing="14">
+
+                        <Label Text="Tipo de usuario" Style="{StaticResource EtiquetaCampo}" />
+                        <Picker ItemsSource="{Binding TiposUsuario}"
+                                SelectedItem="{Binding TipoUsuario}" />
+
+                        <Label Text="Clave de acceso" Style="{StaticResource EtiquetaCampo}" />
+                        <Entry Placeholder="Ingresa tu clave"
+                               Text="{Binding Clave}" />
+
+                        <Label Text="Contraseña" Style="{StaticResource EtiquetaCampo}" />
+                        <Entry Placeholder="Ingresa tu contraseña"
+                               Text="{Binding Contraseña}"
+                               IsPassword="True" />
+
+                        <VerticalStackLayout IsVisible="{Binding EsMaestro}" Spacing="14">
+                            <Label Text="Identificador de la escuela" Style="{StaticResource EtiquetaCampo}" />
+                            <Entry Placeholder="Ejemplo: 1"
+                                   Text="{Binding IdEscuelaTexto}"
+                                   Keyboard="Numeric" />
+                        </VerticalStackLayout>
+
+                        <Button Text="Iniciar Sesión"
+                                Command="{Binding LoginCommand}"
+                                Margin="0,10,0,0" />
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <ActivityIndicator IsRunning="{Binding IsBusy}"
+                           IsVisible="{Binding IsBusy}"
+                           Color="{StaticResource Primary}"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+    </Grid>
+</ContentPage>
